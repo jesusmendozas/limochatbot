@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Quote Chatbot — CR Limo Demo</title>
+    <meta name="description" content="Premium chatbot widget for limousine and transportation services.">
+    <link rel="stylesheet" href="public/css/chatbot-widget.css">
+    <style>
+        /* Demo page background */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: #ebedf2;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26, 29, 39, 0.04) 0%, transparent 60%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6b7084;
+        }
+
+        .demo-hint {
+            text-align: center;
+            animation: fade-hint 2s ease-out 0.5s both;
+        }
+
+        .demo-hint h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1d27;
+            margin-bottom: 8px;
+        }
+
+        .demo-hint p {
+            font-size: 14px;
+            color: #9ca0b0;
+        }
+
+        .demo-hint .arrow {
+            display: inline-block;
+            margin-top: 20px;
+            animation: bounce-arrow 2s ease-in-out infinite;
+            font-size: 24px;
+            color: #1a1d27;
+        }
+
+        @keyframes fade-hint {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes bounce-arrow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-hint">
+        <h1>Quick Quote Chatbot — CR Limo</h1>
+        <p>Click the button in the bottom-right corner to open the widget</p>
+        <span class="arrow">↓</span>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="qq-fab" class="qq-fab" aria-label="Open chat">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+    </button>
+
+    <!-- Chat Widget Panel -->
+    <div id="qq-widget" class="qq-widget is-hidden">
+
+        <!-- Header -->
+        <div class="qq-header">
+            <div class="qq-header-top">
+                <div class="qq-brand">
+                    <div class="qq-brand-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-2-2.2-3.3C12.9 5.5 12 5 11 5H6c-1 0-1.8.5-2.3 1.2L1 10"/>
+                            <path d="M7 17l1-1h8l1 1"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                    </div>
+                    <span class="qq-brand-name">LIMO LUXURY</span>
+                </div>
+                <div class="qq-header-actions">
+                    <button id="qq-reset" class="qq-reset-btn" aria-label="Restart chat" title="Restart chat">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </button>
+                    <button id="qq-close" class="qq-close-btn" aria-label="Close chat">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Trust bar removed per client request -->
+        </div>
+
+        <!-- Chat Body (content is injected dynamically by chatbot.js) -->
+        <div id="qq-body" class="qq-body">
+            <!-- JS will populate this -->
+        </div>
+
+        <!-- Footer -->
+        <div class="qq-footer">
+            <p class="qq-footer-text">Powered by <a href="https://crm.limo" target="_blank" rel="noopener">Crm.Limo</a></p>
+        </div>
+
+    </div>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyArdNu3mN7_HMYEBEaBuP5VCi2j1eObfNo&libraries=places"></script>
+    <script src="public/js/chatbot.js"></script>
+</body>
+</html>
